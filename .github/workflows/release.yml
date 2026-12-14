@@ -4,7 +4,13 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    # docs/ is the GitHub Pages product site; it is never packaged into the App,
+    # DMG or npm package, so site-only changes skip the build. Path filters are
+    # not evaluated for tag pushes, so v* tags still build and publish (unless
+    # the tagged commit carries a [skip ci]-style skip instruction).
+    paths-ignore: ['docs/**']
   pull_request:
+    paths-ignore: ['docs/**']
   workflow_dispatch:
 
 permissions:
